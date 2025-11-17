@@ -1,0 +1,11 @@
+# Nix files
+shell.nix
+flake.nix
+
+# Python virtual environment
+.venv
+
+# Output directories
+ouput/
+jpgs/
+100CANON/
