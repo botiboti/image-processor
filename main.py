@@ -85,7 +85,7 @@ class ImageEditor:
     def process_preview(
         image_data, hue, sat, val, blur, shm_name, shape, dtype, result_queue
     ):
-        """Process preview in subprocess - uses pre-allocated shared memory from main process."""
+        """Process preview."""
         try:
             img = image_data
 
@@ -444,7 +444,7 @@ class ImageEditorGUI(QMainWindow):
     def _set_pixmap(self, pixmap):
         """Set pixmap in graphics view with aspect ratio preservation."""
 
-        # Defer all scene operations to avoid blocking slider
+        # Defer all scene operations to avoid blocking UI
         def update_scene():
             # Clear existing items
             self.graphics_scene.clear()
@@ -477,6 +477,7 @@ class ImageEditorGUI(QMainWindow):
                 if result == "done":
                     # Subprocess has written to our shared memory
                     # Read from the shared memory we created
+                    assert self.current_image is not None
                     shape = self.current_image.shape
                     dtype = self.current_image.dtype
                     img = np.ndarray(shape, dtype=dtype, buffer=self.preview_shm.buf)
